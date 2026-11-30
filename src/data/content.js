@@ -29,6 +29,7 @@ const D = {
   certEsg: { type: 'image', label: '상장', src: '/docs/award-2025-esg-medicare.jpg' },
   certTruthlens: { type: 'image', label: '상장', src: '/docs/award-2024-hlfutureday-truthlens.jpg' },
   certRecall: { type: 'image', label: '상장', src: '/docs/award-2026-hlfutureday-recallframe.jpg' },
+  certTopcit: { type: 'image', label: '성적인증서', src: '/docs/topcit-2026-certificate.jpg' },
   confirmRecall: { type: 'image', label: '수상확인증', src: '/docs/award-2026-hlfutureday-confirm.jpg' },
   pipePoster: { type: 'image', label: '포스터', src: '/docs/pipe-robot-poster.jpg' },
   recallDeck: { type: 'pdf', label: '발표자료', src: '/docs/recallframe-deck.pdf' },
@@ -128,6 +129,7 @@ export const timeline = [
       { value: '상위 30% 이내', label: '응시자 평균 392.4점' },
       { value: '76.6%', label: '시스템 아키텍처와 정보보안 득점률' },
     ],
+    docs: [D.certTopcit],
   },
   {
     year: 2026, month: 7, kind: 'patent',
