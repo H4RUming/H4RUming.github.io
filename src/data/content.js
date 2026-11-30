@@ -28,6 +28,8 @@ const D = {
   certArgos: { type: 'image', label: '상장', src: '/docs/award-2025-capstone-argos.jpg' },
   certEsg: { type: 'image', label: '상장', src: '/docs/award-2025-esg-medicare.jpg' },
   certTruthlens: { type: 'image', label: '상장', src: '/docs/award-2024-hlfutureday-truthlens.jpg' },
+  certRecall: { type: 'image', label: '상장', src: '/docs/award-2026-hlfutureday-recallframe.jpg' },
+  confirmRecall: { type: 'image', label: '수상확인증', src: '/docs/award-2026-hlfutureday-confirm.jpg' },
   pipePoster: { type: 'image', label: '포스터', src: '/docs/pipe-robot-poster.jpg' },
   recallDeck: { type: 'pdf', label: '발표자료', src: '/docs/recallframe-deck.pdf' },
   synapseDeck: { type: 'pdf', label: '발표자료', src: '/docs/synapse-deck.pdf' },
@@ -40,12 +42,13 @@ export const kinds = {
   award: '수상',
   patent: '특허',
   contest: '대회',
+  cert: '인증',
   github: 'GitHub',
 };
 
 // 화면에서는 연도, 월 순으로 자동 정렬된다 (월이 없으면 그 해 맨 위)
 // month: null 이면 월 미표기
-// kind: project / award / patent / contest / github
+// kind: project / award / patent / contest / cert / github
 // project: 연결된 상세 페이지 slug (없으면 펼침 없음)
 // desc, metrics: 펼치지 않아도 보이는 설명 한두 줄과 핵심 수치 (최대 3개)
 // brief: 펼쳤을 때 보이는 문제 / 한 일 / 결과 한 줄씩
@@ -106,14 +109,25 @@ export const timeline = [
     ],
     project: 'dacon-agent',
   },
-  // 상장 발급 전 임시 기재 (2026.09.17 최종 심사 결과 기준). 상장이 나오면 docs에 추가.
   {
-    year: 2026, month: 9, kind: 'award',
-    title: '2026 Halla Future Day',
-    org: '최종 심사, RecallFrame 팀',
+    year: 2026, month: 11, kind: 'award',
+    title: '제12회 HL Future Day',
+    org: 'HL홀딩스, RecallFrame 팀',
     badge: '우수상',
-    desc: '특허 출원한 RecallFrame 아이템으로 최종 심사 2위. 상장은 발급 전.',
+    desc: '특허 출원한 RecallFrame 아이템으로 New Business 아이디어 부문 우수상 (최종 심사 2위).',
+    docs: [D.certRecall, D.confirmRecall],
     project: 'recallframe',
+  },
+  {
+    year: 2026, month: 10, kind: 'cert',
+    title: 'TOPCIT 소프트웨어 역량 검정',
+    org: '정보통신기획평가원',
+    badge: '625점',
+    desc: '1000점 만점에 625점으로 수준 4 문턱(650점)에 근접. 응시자 평균 392.4점, 상위 30% 기준 607.9점을 넘김.',
+    metrics: [
+      { value: '상위 30% 이내', label: '응시자 평균 392.4점' },
+      { value: '76.6%', label: '시스템 아키텍처와 정보보안 득점률' },
+    ],
   },
   {
     year: 2026, month: 7, kind: 'patent',
@@ -319,11 +333,11 @@ export const projects = {
     context: 'HL Future Day 2026 New Business Idea',
     role: '팀장, 발표, 특허 발명자',
     team: '4인 팀',
-    docs: [D.recallDeck, D.patent],
+    docs: [D.recallDeck, D.patent, D.certRecall],
     brief: {
       problem: '경증 치매 어르신의 절반 이상이 혼자 살고, 회상치료를 반복해 줄 사람이 없음.',
       action: '사진 1장과 음성 5초로 가족의 얼굴과 목소리를 재현해 기기 안에서 대화하는 구조 설계.',
-      result: '2026 Halla Future Day 우수상, 특허 출원, 얼굴 합성 21fps, 음성 합성 지연 0.4초.',
+      result: '제12회 HL Future Day 우수상, 특허 출원, 얼굴 합성 21fps, 음성 합성 지연 0.4초.',
     },
     problem: [
       '65세 이상 치매 환자는 97만 명, 그중 67.7%가 경증. 치매 환자 가구의 52.6%는 1인 가구.',
@@ -350,7 +364,7 @@ export const projects = {
       { value: '21fps', label: '얼굴 합성 속도' },
       { value: '0.4초', label: '음성 합성 지연' },
       { value: '사진 1장, 음성 5초', label: '가족 등록에 필요한 입력' },
-      { value: '우수상', label: '2026 Halla Future Day 최종 심사 (2위)' },
+      { value: '우수상', label: '제12회 HL Future Day (최종 심사 2위)' },
     ],
     resultsNote: '얼굴 합성 21fps와 음성 합성 지연 0.4초는 Snapdragon 8 Elite 태블릿에서 기기 최적화 전 측정한 값.',
     tags: ['On-Device AI', 'Multimodal LLM', 'RAG', 'FAISS', 'Voice Cloning', 'Talking Head'],

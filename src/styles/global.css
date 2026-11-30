@@ -18,6 +18,7 @@
   --d-award: #b08a3e;
   --d-patent: #5d8a63;
   --d-contest: #8a6a9c;
+  --d-cert: #4f8a8b;
   --d-github: #77776f;
 }
 
@@ -37,6 +38,7 @@
   --d-award: #c9a25a;
   --d-patent: #7fae86;
   --d-contest: #ad8cbf;
+  --d-cert: #7fb3b4;
   --d-github: #9b9b95;
   color-scheme: dark;
 }
@@ -57,6 +59,7 @@
     --d-award: #c9a25a;
     --d-patent: #7fae86;
     --d-contest: #ad8cbf;
+    --d-cert: #7fb3b4;
     --d-github: #9b9b95;
   }
 }
@@ -201,6 +204,7 @@ h1 {
 .kind-dot[data-kind='award'] { background: var(--d-award); }
 .kind-dot[data-kind='patent'] { background: var(--d-patent); }
 .kind-dot[data-kind='contest'] { background: var(--d-contest); }
+.kind-dot[data-kind='cert'] { background: var(--d-cert); }
 .kind-dot[data-kind='github'] { background: var(--d-github); }
 .hint { margin: 8px 0 20px; font-size: 0.85rem; color: var(--faint); }
 
@@ -230,6 +234,7 @@ h1 {
 .row[data-kind='award'] { --kc: var(--d-award); }
 .row[data-kind='patent'] { --kc: var(--d-patent); }
 .row[data-kind='contest'] { --kc: var(--d-contest); }
+.row[data-kind='cert'] { --kc: var(--d-cert); }
 
 .row-head {
   display: flex;
